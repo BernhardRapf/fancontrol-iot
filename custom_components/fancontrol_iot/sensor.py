@@ -26,6 +26,7 @@ async def async_setup_entry(
     entities: list[SensorEntity] = [
         TemperatureSensor(coordinator),
         HumiditySensor(coordinator),
+        ActualSpeedSensor(coordinator),
     ]
     if coordinator.dp_for("alarm_flag") > 0:
         entities.append(CountdownSensor(coordinator))
@@ -78,6 +79,22 @@ class HumiditySensor(_BaseSensor):
         except (TypeError, ValueError):
             return None
 
+class ActualSpeedSensor(_BaseSensor):
+    _attr_name = "Ist-Stufe"
+    _attr_icon = "mdi:fan-speed-3"
+
+    def __init__(self, coordinator: FanControlCoordinator):
+        super().__init__(coordinator, "actual_speed")
+
+    @property
+    def native_value(self) -> int | None:
+        raw = self.coordinator.dp_value("speed_actual")
+        if raw is None:
+            return None
+        try:
+            return int(raw)
+        except (TypeError, ValueError):
+            return None
 
 class CountdownSensor(FanControlBaseEntity, SensorEntity):
     """Timer-Countdown in Sekunden. DP 105 ist überladen — der Wert "8"
