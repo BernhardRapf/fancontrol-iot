@@ -8,7 +8,7 @@ from homeassistant.components.number import (
     NumberMode,
 )
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import PERCENTAGE, UnitOfTemperature
+from homeassistant.const import EntityCategory, PERCENTAGE, UnitOfTemperature
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -156,7 +156,7 @@ class TempCalibration(_BaseNumber):
     _attr_mode = NumberMode.BOX
     _attr_icon = "mdi:thermometer-plus"
     _attr_translation_key = "temp_calibration"
-    _attr_entity_category = "config"
+    _attr_entity_category = EntityCategory.CONFIG
 
     def __init__(self, coordinator: FanControlCoordinator):
         super().__init__(coordinator, "temp_calibration")
@@ -183,7 +183,7 @@ class HumidCalibration(_BaseNumber):
     _attr_mode = NumberMode.BOX
     _attr_icon = "mdi:water-plus"
     _attr_translation_key = "humid_calibration"
-    _attr_entity_category = "config"
+    _attr_entity_category = EntityCategory.CONFIG
 
     def __init__(self, coordinator: FanControlCoordinator):
         super().__init__(coordinator, "humid_calibration")
@@ -239,7 +239,7 @@ class BrightnessNumber(_BaseNumber):
     _attr_mode = NumberMode.SLIDER
     _attr_icon = "mdi:brightness-6"
     _attr_translation_key = "brightness"
-    _attr_entity_category = "config"
+    _attr_entity_category = EntityCategory.CONFIG
 
     def __init__(self, coordinator: FanControlCoordinator):
         super().__init__(coordinator, "brightness")
