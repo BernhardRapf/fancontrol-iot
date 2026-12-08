@@ -10,5 +10,5 @@
   "issue_tracker": "https://github.com/virus18/fancontrol-iot/issues",
   "loggers": ["tinytuya"],
   "requirements": ["tinytuya>=1.16.0"],
-  "version": "0.5.5"
+  "version": "0.5.6"
 }
